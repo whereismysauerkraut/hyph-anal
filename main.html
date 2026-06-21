@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyph — Market Research &amp; Investment Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1F3556;--indigo-mid:#2E4D7A;--indigo-light:#EAEEF4;--indigo-tint:#F0F4F9;
+  --bronze:#8A6D3B;--bronze-mid:#C4A96A;--bronze-light:#F5EFE4;
+  --charcoal:#333333;--muted:#666666;--faint:#999999;
+  --alert:#9B2D30;--positive:#2E6B3A;
+  --surface:#FFFFFF;--bg:#F6F6F4;--row-alt:#F9F8F6;--rule:#DDE2E9;--divider:#E4E8EF;
+  --fh:'DM Sans','Calibri',Arial,sans-serif;--fb:'Source Serif 4',Georgia,serif;
+  --content:900px;
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;
+  --s6:1.5rem;--s8:2rem;--s10:2.5rem;--s12:3rem;--s16:4rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--fb);font-size:10.5pt;color:var(--charcoal);background:var(--bg);line-height:1.25}
+a{color:var(--indigo);text-decoration:none}a:hover{text-decoration:underline}
+.report{max-width:var(--content);margin:var(--s8) auto var(--s16);background:var(--surface);box-shadow:0 4px 32px rgba(31,53,86,.12),0 1px 4px rgba(31,53,86,.06);border-radius:2px;overflow:hidden}
+.cover{background:var(--indigo);padding:var(--s12) var(--s12) var(--s10);position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:-80px;right:-100px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.035)}
+.cover::after{content:'';position:absolute;bottom:-50px;left:-70px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.025)}
+.cover-eyebrow{font-family:var(--fh);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-mid);margin-bottom:var(--s4)}
+.cover h1{font-family:var(--fh);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;line-height:1.15;color:#fff;margin-bottom:var(--s3);max-width:580px;letter-spacing:-.01em}
+.cover-tagline{font-family:var(--fb);font-size:1rem;font-style:italic;color:rgba(255,255,255,.68);margin-bottom:var(--s8)}
+.cover-meta{display:flex;gap:var(--s8);flex-wrap:wrap}
+.cover-meta-item{font-family:var(--fh);font-size:.72rem;color:rgba(255,255,255,.55)}
+.cover-meta-item strong{display:block;color:rgba(255,255,255,.88);font-weight:600;font-size:.82rem;margin-bottom:1px}
+.cover-stripe{height:5px;background:linear-gradient(90deg,var(--bronze) 0%,var(--bronze-mid) 55%,transparent 100%)}
+.toc{background:var(--indigo-light);border-bottom:1px solid var(--divider);padding:var(--s3) var(--s12);display:flex;gap:var(--s5);flex-wrap:wrap;align-items:center}
+.toc a{font-family:var(--fh);font-size:.72rem;font-weight:600;color:var(--indigo);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding:var(--s1) 0}
+.toc a:hover{color:var(--bronze);text-decoration:none}
+.body{padding:var(--s10) var(--s12)}
+.divider{display:flex;align-items:center;gap:var(--s3);margin:var(--s10) 0 var(--s5)}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--rule)}
+.divider-label{font-family:var(--fh);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);white-space:nowrap;padding:0 var(--s2)}
+h2{font-family:var(--fh);font-size:1.18rem;font-weight:700;color:var(--indigo);margin-bottom:var(--s5);line-height:1.25;letter-spacing:-.01em}
+h3{font-family:var(--fh);font-size:.95rem;font-weight:600;color:var(--indigo-mid);margin:var(--s6) 0 var(--s3);line-height:1.3}
+p{margin-bottom:var(--s4);line-height:1.72}
+p strong{color:var(--indigo);font-weight:600;font-family:var(--fh)}
+.exec-box{background:var(--indigo-tint);border-left:4px solid var(--indigo);padding:var(--s6) var(--s8);margin-bottom:var(--s8);border-radius:0 3px 3px 0}
+.exec-box p{font-size:.96rem;line-height:1.78;color:var(--charcoal);margin-bottom:var(--s3)}
+.exec-box p:last-child{margin-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s3);margin:var(--s5) 0}
+.stat{background:var(--indigo);color:white;padding:var(--s5) var(--s4);border-radius:3px;text-align:center}
+.stat.bronze{background:var(--bronze)}.stat.green{background:var(--positive)}.stat.red{background:var(--alert)}
+.stat-n{font-family:var(--fh);font-size:1.9rem;font-weight:700;color:white;line-height:1;margin-bottom:var(--s2);letter-spacing:-.02em}
+.stat-l{font-family:var(--fh);font-size:.69rem;color:rgba(255,255,255,.72);line-height:1.4;letter-spacing:.02em}
+.pull{border-top:2px solid var(--bronze);border-bottom:1px solid var(--rule);background:var(--bronze-light);padding:var(--s5) var(--s8);margin:var(--s8) 0;border-radius:0 3px 3px 0}
+.pull p{font-family:var(--fb);font-size:1.04rem;font-style:italic;color:var(--charcoal);line-height:1.68;margin-bottom:0}
+.pull cite{display:block;margin-top:var(--s3);font-family:var(--fh);font-size:.69rem;font-style:normal;font-weight:700;color:var(--bronze);letter-spacing:.1em;text-transform:uppercase}
+.note{border:1px solid var(--bronze-mid);border-left:4px solid var(--bronze);background:var(--bronze-light);padding:var(--s4) var(--s6);border-radius:0 3px 3px 0;margin:var(--s5) 0}
+.note p{font-size:.875rem;color:var(--charcoal);margin-bottom:0;line-height:1.65}
+.note p strong{color:var(--bronze)}
+.table-wrap{margin:var(--s5) 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-family:var(--fh);font-size:.84rem}
+thead tr{background:var(--indigo);color:white}
+thead th{padding:var(--s3) var(--s4);text-align:left;font-weight:700;font-size:.70rem;letter-spacing:.09em;text-transform:uppercase;border:none;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--rule)}
+tbody tr:nth-child(even){background:var(--row-alt)}tbody tr:nth-child(odd){background:var(--surface)}
+tbody tr:hover{background:var(--indigo-light)}
+tbody td{padding:var(--s3) var(--s4);vertical-align:top;color:var(--charcoal);line-height:1.55;border:none}
+tbody td:first-child{font-weight:600;color:var(--indigo)}
+ul{margin:var(--s3) 0 var(--s4) 0;list-style:none;padding:0}
+ul li{position:relative;padding-left:var(--s5);margin-bottom:var(--s2);line-height:1.68}
+ul li::before{content:'';position:absolute;left:var(--s2);top:.62em;width:5px;height:5px;border-radius:50%;background:var(--bronze)}
+ul li strong{color:var(--indigo);font-family:var(--fh)}
+.badge{display:inline-block;font-family:var(--fh);font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:2px}
+.b-high{background:#FDECEA;color:var(--alert)}.b-med{background:#FDF5E6;color:#8B5E0A}
+.b-low{background:#EAF4ED;color:var(--positive)}.b-live{background:var(--indigo-light);color:var(--indigo)}.b-pipe{background:#FDF5E6;color:#8B5E0A}
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:var(--s4);margin:var(--s5) 0}
+.person{border:1px solid var(--rule);border-top:3px solid var(--indigo);padding:var(--s4) var(--s5) var(--s5);border-radius:0 0 3px 3px;background:var(--surface)}
+.person.adv{border-top-color:var(--bronze)}
+.person-name{font-family:var(--fh);font-weight:700;font-size:.92rem;color:var(--indigo);margin-bottom:2px}
+.person-role{font-family:var(--fh);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze);margin-bottom:var(--s3)}
+.person-bio{font-size:.83rem;color:var(--muted);line-height:1.58;margin-bottom:0;font-family:var(--fb)}
+.timeline{position:relative;margin:var(--s5) 0;padding-left:var(--s8)}
+.timeline::before{content:'';position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(to bottom,var(--indigo),var(--bronze))}
+.tl-item{position:relative;margin-bottom:var(--s5)}
+.tl-item::before{content:'';position:absolute;left:calc(-1*var(--s8) + 5px);top:5px;width:12px;height:12px;border-radius:50%;background:var(--indigo);border:2px solid white;box-shadow:0 0 0 2px var(--indigo)}
+.tl-label{font-family:var(--fh);font-size:.68rem;font-weight:700;color:var(--bronze);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.tl-text{font-size:.9rem;color:var(--charcoal);margin-bottom:0;line-height:1.62}
+.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin:var(--s5) 0}
+.scenario{padding:var(--s5);border-radius:3px}
+.scenario.bull{background:#EBF5EE;border-top:3px solid var(--positive)}.scenario.bear{background:#FDF0F0;border-top:3px solid var(--alert)}
+.scenario h4{font-family:var(--fh);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:var(--s3)}
+.scenario.bull h4{color:var(--positive)}.scenario.bear h4{color:var(--alert)}
+.scenario ul{margin:0}.scenario ul li{font-size:.855rem;margin-bottom:var(--s2)}.scenario ul li::before{background:var(--muted)}
+.footnote{background:var(--bg);border-top:1px solid var(--rule);padding:var(--s5) var(--s12)}
+.footnote p{font-family:var(--fh);font-size:.73rem;color:var(--faint);margin-bottom:var(--s2);line-height:1.55}
+.footnote p:last-child{margin-bottom:0}
+@media(max-width:700px){
+  .body{padding:var(--s6) var(--s5)}.cover{padding:var(--s8) var(--s5)}
+  .toc{padding:var(--s3) var(--s5);gap:var(--s3)}.footnote{padding:var(--s4) var(--s5)}
+  .scenarios,.people-grid{grid-template-columns:1fr}.cover-meta{gap:var(--s4)}
+}
+@media print{body{background:white}.report{box-shadow:none;margin:0;max-width:100%}.toc{display:none}}
+</style>
+</head>
+<body>
+<div class="report">
+
+<header class="cover">
+  <div class="cover-eyebrow">Market Research &amp; Investment Analysis &middot; June 2026</div>
+  <h1>Hyph &mdash; Bringing the Participation Economy into Music</h1>
+  <p class="cover-tagline">An institutional-grade assessment for potential investors</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Company</strong>Hyph (hyph.com)</div>
+    <div class="cover-meta-item"><strong>Stage</strong>Early-Growth / Pre-Series A</div>
+    <div class="cover-meta-item"><strong>Sector</strong>Music Technology</div>
+    <div class="cover-meta-item"><strong>HQ</strong>Stockholm, Sweden</div>
+    <div class="cover-meta-item"><strong>Date</strong>June 2026</div>
+  </div>
+</header>
+<div class="cover-stripe"></div>
+
+<nav class="toc" aria-label="Report sections">
+  <a href="#exec">Executive Summary</a>
+  <a href="#industry">Industry</a>
+  <a href="#company">Company</a>
+  <a href="#products">Products</a>
+  <a href="#traction">Traction</a>
+  <a href="#revenue">Revenue</a>
+  <a href="#competitive">Competitive</a>
+  <a href="#audience">Audience</a>
+  <a href="#people">People</a>
+  <a href="#funding">Funding</a>
+  <a href="#outlook">Outlook &amp; Risks</a>
+</nav>
+
+<main class="body">
+
+<section id="exec">
+  <div class="divider"><span class="divider-label">Executive Summary</span></div>
+  <h2>Investment Overview</h2>
+  <div class="exec-box">
+    <p>Hyph is a <strong>Swedish music-technology company</strong> building infrastructure for the participation economy in music &mdash; a model where listeners become active co-creators rather than passive consumers. Led by Songwriters Hall of Fame nominee <strong>Andreas Carlsson</strong> and supported by a board including former BMG CEO <strong>Hartwig Masuch</strong>, Hyph has developed two live products: a professional stems marketplace and a consumer remix app.</p>
+    <p>The company has achieved <strong>450,000 downloads across 197 countries</strong>, 40,000 weekly active users, and 27,000 user-generated productions per week &mdash; fuelled by minimal marketing spend across only 13 active markets. It sits at the intersection of two powerful macro trends: <strong>stalling streaming revenue growth</strong> and the explosion of creator-economy participation. Its rights-cleared, human-made co-creation model creates a defensible moat that AI-generation platforms cannot yet replicate.</p>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="divider"><span class="divider-label">Industry Overview</span></div>
+  <h2>The Global Music Market</h2>
+  <p>The global music market reached approximately <strong>USD 36.1 billion in 2026</strong> and is projected to grow at a CAGR of 8.42% to reach USD 54.1 billion by 2031. The digital music segment alone was valued at USD 42.8 billion in 2025 and is projected to reach USD 98.6 billion by 2034 at a 9.7% CAGR. The five dominant operators are Universal Music Group, Sony Music Entertainment, Warner Music Group, BMG Rights Management, and Kobalt Music Group.</p>
+  <h3>Streaming Revenue: Structural Stagnation</h3>
+  <p>U.S. recorded music wholesale revenue in H1 2025 grew just 0.9% year-over-year to USD 5.59 billion &mdash; the weakest growth in over a decade. Free streaming fell 2.9%; ad-supported formats saw broad erosion. Full-year 2025 RIAA data confirms total streaming revenue of USD 9.47 billion, up just 3.1%.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">330K</div><div class="stat-l">Streams to earn USD 1,000</div></div>
+    <div class="stat bronze"><div class="stat-n">150K</div><div class="stat-l">New tracks uploaded daily</div></div>
+    <div class="stat red"><div class="stat-n">75K</div><div class="stat-l">AI songs added daily</div></div>
+    <div class="stat green"><div class="stat-n">&lt;1%</div><div class="stat-l">U.S. streaming growth H1 2025</div></div>
+  </div>
+  <div class="pull">
+    <p>"The expensive, single-artist development model built on passive consumption cannot survive in a high-volume market where music is taken for granted."</p>
+    <cite>Hyph &mdash; Investor Deck, June 2026</cite>
+  </div>
+  <h3>The Participation Economy Opportunity</h3>
+  <p>Music-related user-generated content generated an estimated USD 4 billion in annual revenue in 2020, with an additional USD 5.9 billion opportunity projected for the following two years. The music collaboration software market was valued at USD 1.8 billion in 2025 and forecast to reach USD 4.2 billion by 2034 at a 9.2% CAGR. IFPI data shows fans engage with music across an average of seven platforms, with short-form video, social media, and streaming playing complementary roles.</p>
+  <h3>AI Music: Tailwind and Structural Gap</h3>
+  <p>Generative AI music platforms &mdash; Suno, Udio, Mureka, SOUNDRAW, Beatoven.ai &mdash; have proliferated rapidly, generating tracks in seconds. However, <strong>none have resolved rights management</strong> at the level required for commercial distribution, and their output lacks the human-taste element that drives artist-fan emotional connection. This structural gap &mdash; cleared rights + human artists + co-creation UX &mdash; is precisely where Hyph is positioned.</p>
+</section>
+
+<section id="company">
+  <div class="divider"><span class="divider-label">Company Profile</span></div>
+  <h2>Background &amp; Vision</h2>
+  <p>Hyph is a <strong>Swedish music-tech company</strong> with all underlying technology developed in Sweden. Andreas Carlsson assumed the CEO role approximately 18 months before January 2026, refocusing the product toward an interactive, rights-cleared music creation platform. The app entered global beta testing in early 2025 and commenced active marketing from mid-2025 onwards.</p>
+  <p>Hyph's mission is to bring the participation economy into music &mdash; enabling fans to actively remix, create, and co-produce rather than merely listen. Its <strong>2028 vision</strong> is to become a "super-streamer": a multidimensional music experience where users can listen, remix, collect, compete, and create within a single platform.</p>
+  <div class="note">
+    <p><strong>Entity Clarification &mdash; Investor Alert:</strong> An earlier, unrelated entity named "HYPH Corporation" was incorporated in New York in 2022 and raised USD 26 million in seed funding for a distinct product. The current Swedish Hyph entity operating at hyph.com is a <em>separate company</em> and the sole subject of this analysis. Investors must independently verify the Swedish entity's cap table and corporate structure.</p>
+  </div>
+</section>
+
+<section id="products">
+  <div class="divider"><span class="divider-label">Products &amp; Services</span></div>
+  <h2>Two Products, One Content Engine</h2>
+  <p>Hyph operates a single proprietary stem-conversion engine powering two distinct product lines. This creates an efficient <strong>flywheel</strong>: creators supply content, Hyph converts it into structured licensable building blocks, producers access the marketplace, consumers remix via the app, and each reuse generates royalties for rights-holders. Every stem can be "used, reused and monetised, infinitely."</p>
+  <h3>Product 1 &mdash; Professional Stems Marketplace (Web)</h3>
+  <p>A subscription-based web marketplace for professional music producers targeting established stem markets in the US, UK, and Sweden. The library features millions of made-to-order, rights-cleared, full-length production stems &mdash; 100% human-made, royalty-free forever, and compatible by design (matched by key, BPM, and structure).</p>
+  <h3>Product 2 &mdash; Consumer Creator App (Mobile)</h3>
+  <p>A mobile application allowing everyday consumers to create, remix, and share music using artist vocals and stems. Core UX features include gamification (challenges, rewards, quests), multiplayer co-creation, and an artist-engagement layer. Since November 2025, users have generated <strong>27,000 productions weekly</strong>. The Hyph PRO tier is priced at USD 5.99/month with a 7-day free trial.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Attribute</th><th>Stems Marketplace (Pro)</th><th>Creator App (Consumer)</th></tr></thead>
+      <tbody>
+        <tr><td>Primary User</td><td>Music producers, beatmakers</td><td>Music fans, aspiring creators</td></tr>
+        <tr><td>Key Markets</td><td>US, UK, Sweden</td><td>Africa, Brazil, Nordics, global Gen Z</td></tr>
+        <tr><td>Pricing</td><td>USD 7.99&ndash;19.99/month</td><td>Free + Hyph PRO USD 5.99/month</td></tr>
+        <tr><td>Revenue Driver</td><td>Subscription + credits</td><td>Freemium conversion + gamification</td></tr>
+        <tr><td>CAC Profile</td><td>Higher; targeted, B2B-like</td><td>Lower; emerging-market volume</td></tr>
+        <tr><td>Creator Earnings</td><td>Per-use stem royalties</td><td>Per-remix artist royalties</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="traction">
+  <div class="divider"><span class="divider-label">Traction</span></div>
+  <h2>Growth to Date</h2>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">450K</div><div class="stat-l">App downloads</div></div>
+    <div class="stat bronze"><div class="stat-n">197</div><div class="stat-l">Countries reached</div></div>
+    <div class="stat green"><div class="stat-n">40K</div><div class="stat-l">Weekly active users</div></div>
+    <div class="stat"><div class="stat-n">27K</div><div class="stat-l">Productions per week</div></div>
+  </div>
+  <div class="pull">
+    <p>All traction metrics were achieved with <strong>minimal marketing spend across only 13 countries</strong> &mdash; implying strong organic pull and favourable unit economics that could scale materially with funded distribution.</p>
+    <cite>Hyph Investor Presentation &mdash; June 2026</cite>
+  </div>
+  <p>The <strong>two-speed growth strategy</strong> targets Africa and Brazil for creator app volume (low CAC, high engagement, frequent creation) while simultaneously building monetisation density in mature markets (US, UK, Sweden) via the professional stems marketplace &mdash; where willingness to pay is higher and conversion rates are stronger.</p>
+</section>
+
+<section id="revenue">
+  <div class="divider"><span class="divider-label">Revenue Model</span></div>
+  <h2>Monetisation Architecture</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Layer</th><th>Revenue Stream</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Core Subscriptions</td><td>Stems marketplace USD 7.99&ndash;19.99/mo; Hyph PRO USD 5.99/mo</td><td><span class="badge b-live">Live</span></td></tr>
+        <tr><td>Marketing Partnerships</td><td>ASCAP, BMI, GEMA institutional partnerships</td><td><span class="badge b-live">Live</span></td></tr>
+        <tr><td>Distribution</td><td>Universal Music UK; Africa partner rollout; Artist takeovers</td><td><span class="badge b-live">Active</span></td></tr>
+        <tr><td>B2B Licensing &amp; API</td><td>Platform integrations, enterprise stem licensing</td><td><span class="badge b-pipe">Pipeline</span></td></tr>
+        <tr><td>Gamification</td><td>In-app purchases, challenges, competitions</td><td><span class="badge b-pipe">Pipeline</span></td></tr>
+        <tr><td>Data &amp; Attribution</td><td>Proprietary behavioural music data from creator app</td><td><span class="badge b-pipe">Accumulating</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The subscription + credit hybrid model is well-validated in the adjacent sample-pack market (Splice's USD 500M+ valuation). The institutional partnerships with ASCAP, BMI, and GEMA position Hyph directly within global rights-management infrastructure. Universal Music UK as a distribution partner provides immediate catalog depth and artist credibility.</p>
+</section>
+
+<section id="competitive">
+  <div class="divider"><span class="divider-label">Competitive Analysis</span></div>
+  <h2>Market Positioning</h2>
+  <p>Hyph occupies a distinct position in a fragmented competitive space. No single competitor replicates its combination of rights-cleared stems + consumer remix UX + artist participation economy. The competitive landscape segments into three response categories &mdash; existing DSPs, AI music generators, and traditional pro-tools &mdash; all of which leave the participation layer unaddressed.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Competitor</th><th>Category</th><th>Rights-Cleared</th><th>Consumer App</th><th>Artist Royalties</th><th>Key Gap vs. Hyph</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--indigo-tint);">
+          <td style="color:var(--positive);font-weight:700;font-family:var(--fh);">Hyph &#9733;</td>
+          <td>Participation Platform</td><td>&#10003; Day-One</td><td>&#10003; Live &amp; Scaling</td><td>&#10003; Per-Use</td><td>&mdash;</td>
+        </tr>
+        <tr><td>Splice</td><td>Pro Stems Marketplace</td><td>&#10003; Royalty-Free</td><td>&#10005; Absent</td><td>Sample Packs</td><td>No fan/consumer layer; no co-creation</td></tr>
+        <tr><td>Tracklib</td><td>Licensed Sampling</td><td>Clearable</td><td>&#10005; Absent</td><td>Per-Sample</td><td>No consumer app; limited interactivity</td></tr>
+        <tr><td>Suno / Udio</td><td>AI Music Generation</td><td>&#10005; Unresolved</td><td>&#10003; Consumer</td><td>&#10005; None</td><td>No human artist; rights disputed in courts</td></tr>
+        <tr><td>TikTok / Reels</td><td>Social + UGC</td><td>Contested</td><td>&#10003; Massive Scale</td><td>Limited</td><td>No stem depth; no structured royalties</td></tr>
+        <tr><td>Soundtrap (Spotify)</td><td>Collaborative DAW</td><td>&#10003; Standard</td><td>Education</td><td>&#10005; None</td><td>Education focus; no fan-artist co-creation</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Splice</strong> is the closest professional-market comparable. It crossed USD 500 million in valuation following a USD 55 million Series D led by Goldman Sachs in 2021, validating premium stem content at scale &mdash; with royalty payouts to creators hitting USD 15 million in 2020. Hyph's differentiation is the consumer participation layer Splice has not entered, plus artist identity and co-creation mechanics at its core.</p>
+</section>
+
+<section id="audience">
+  <div class="divider"><span class="divider-label">Target Audience</span></div>
+  <h2>Customer Segments</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Segment</th><th>Demographics</th><th>Core Pain Points</th><th>Buying Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td>Professional Producers</td><td>Music producers &amp; beatmakers, ages 20&ndash;40, US / UK / Sweden</td><td>Time cost of clearing samples; fragmented stem libraries; unreliable royalty attribution</td><td>Subscription-first; USD 7.99&ndash;19.99/month bracket</td></tr>
+        <tr><td>Consumer Fans &amp; Creators</td><td>Music fans aged 16&ndash;35; digitally native; heavy mobile users; Africa, Brazil, global Gen Z</td><td>Passive consumption offers no creative agency; existing tools too technical; no genuine artist connection</td><td>Freemium entry; 40K WAU with minimal marketing &mdash; strong organic motivation signal</td></tr>
+        <tr><td>Independent Artists (Supply)</td><td>Indie artists globally; fastest-growing but hardest to scale under streaming</td><td>330K streams to earn USD 1,000; marketing spend yields no lasting revenue</td><td>Upload catalog; convert spend into royalties; 27K remixes/week generated organically</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="people">
+  <div class="divider"><span class="divider-label">People</span></div>
+  <h2>Executive Team</h2>
+  <div class="people-grid">
+    <div class="person"><div class="person-name">Andreas Carlsson</div><div class="person-role">CEO &amp; Founder</div><p class="person-bio">Songwriters Hall of Fame nominee. Authored <em>I Want It That Way</em>, <em>Bye Bye Bye</em>, <em>That's The Way It Is</em>. 150M+ records sold, 4B+ streams.</p></div>
+    <div class="person"><div class="person-name">Anders Thorsell</div><div class="person-role">COO</div><p class="person-bio">Business leader with legal and financial background. Founded and sold multiple companies in tech and finance.</p></div>
+    <div class="person"><div class="person-name">Crevan Higgins</div><div class="person-role">CFO</div><p class="person-bio">30 years leading finance agendas across multi-national enterprises in retail, banking, engineering, and financial services.</p></div>
+    <div class="person"><div class="person-name">Magnus Ribbeklint</div><div class="person-role">CMO</div><p class="person-bio">Former CMO of Warner Music Sweden. Commercial strategy, high-revenue operations, and cross-functional leadership.</p></div>
+    <div class="person"><div class="person-name">Erik Lidbom</div><div class="person-role">Head of Music</div><p class="person-bio">Swedish music producer; 20+ years in the Japanese pop industry. 80M+ physical records sold; 150+ No.1 chart placements.</p></div>
+    <div class="person"><div class="person-name">Axel Sjoberg</div><div class="person-role">Head of Development</div><p class="person-bio">Industrial Engineering &amp; Applied Mathematics. AI and language model research at Bigdata.com and Stockholm School of Economics.</p></div>
+    <div class="person"><div class="person-name">Palle Ryde</div><div class="person-role">Head of Product</div><p class="person-bio">Former Head of Product Design at Fishbrain. Consumer tech UX and product design across mobile and web platforms.</p></div>
+    <div class="person"><div class="person-name">Niclas Anker</div><div class="person-role">Head of Licensing</div><p class="person-bio">Global brand strategist and creative entrepreneur across entertainment, technology, and hospitality sectors.</p></div>
+  </div>
+
+  <h2 style="margin-top:var(--s8)">Board &amp; Advisors</h2>
+  <div class="people-grid">
+    <div class="person adv"><div class="person-name">Bruno Seeman</div><div class="person-role">Chairman</div><p class="person-bio">Business lawyer (Zurich &amp; LA since 1993). Harvard LLM. International copyright, blockchain law, and M&amp;A.</p></div>
+    <div class="person adv"><div class="person-name">Hartwig Masuch</div><div class="person-role">Senior Advisor &mdash; Former BMG CEO</div><p class="person-bio">Founding CEO of BMG; grew it to EUR 900M+ revenue. Global rights management and music-industry transformation. Appointed April 2026.</p></div>
+    <div class="person adv"><div class="person-name">Richard Sarnoff</div><div class="person-role">Advisor &mdash; KKR</div><p class="person-bio">Partner and Chairman across media, entertainment, and education at KKR's private equity platform. TMT growth equity.</p></div>
+    <div class="person adv"><div class="person-name">Thomas Walther</div><div class="person-role">Senior Advisor</div><p class="person-bio">Founder of Tape It and Sonalytic (acquired by Spotify). MA Technology, Stanford. Startup entrepreneur and AI researcher.</p></div>
+    <div class="person adv"><div class="person-name">Gene Solomon</div><div class="person-role">Advisor</div><p class="person-bio">Managing Partner, Gang, Tyre, Ramer, Brown &amp; Passman. Represents Taylor Swift, Adele, Pink, Green Day, and Stevie Wonder.</p></div>
+    <div class="person adv"><div class="person-name">Cassie Petrey</div><div class="person-role">Advisor</div><p class="person-bio">Co-CEO of Crowd Surf. Forbes 30 Under 30. 20 years in entertainment marketing with globally recognised artists.</p></div>
+    <div class="person adv"><div class="person-name">Vlad Suglobov</div><div class="person-role">Senior Advisor</div><p class="person-bio">Co-founder and CEO of G5 Entertainment. 30+ years in gaming and mobile consumer products. MSc Mathematics &amp; Programming.</p></div>
+    <div class="person adv"><div class="person-name">Mats Pehrsson</div><div class="person-role">Advisor</div><p class="person-bio">Co-founded EFG Bank AG and UCAP Wealth. Decades across banking, capital markets, and wealth management.</p></div>
+  </div>
+</section>
+
+<section id="funding">
+  <div class="divider"><span class="divider-label">Funding &amp; Capital History</span></div>
+  <h2>Investment Timeline</h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-label">October 2025</div><p class="tl-text">Media-for-equity investment from <strong>Aggregate Media</strong> (Sweden) &mdash; a common instrument in Nordic markets allowing early-stage media companies to leverage distribution alongside capital.</p></div>
+    <div class="tl-item"><div class="tl-label">January 2026</div><p class="tl-text"><strong>Hartwig Masuch</strong> (ex-BMG CEO) joins the advisory board &mdash; signalling active effort to attract institutional investors and deepen major-label partnerships.</p></div>
+    <div class="tl-item"><div class="tl-label">June 2026</div><p class="tl-text">Active investor outreach underway. No publicly disclosed institutional venture round confirmed for the Swedish entity at time of this report.</p></div>
+  </div>
+  <div class="note">
+    <p><strong>Critical Due-Diligence Flag:</strong> The USD 26M seed round widely cited in funding databases belongs to an earlier, unrelated <em>HYPH Corporation</em> (New York, 2022) &mdash; a separate legal entity. Investors must confirm the current Swedish entity's cap table, ownership structure, and any convertible instruments independently.</p>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="divider"><span class="divider-label">Outlook &amp; Risk Assessment</span></div>
+  <h2>Strategic Scenarios</h2>
+  <div class="scenarios">
+    <div class="scenario bull">
+      <h4>Bull Case</h4>
+      <ul>
+        <li>Streaming stagnation accelerates label appetite; Hyph becomes an acquisition target or licensed content infrastructure for a major DSP</li>
+        <li>Masuch/BMG network accelerates catalog onboarding; Universal Music UK drives major artist adoption</li>
+        <li>African and Brazilian creator markets hit critical mass; B2B API and regional media partnerships unlock enterprise revenue</li>
+        <li>Gamification layer drives viral loop mechanics; DAU/MAU ratio expands toward mobile-gaming benchmarks</li>
+      </ul>
+    </div>
+    <div class="scenario bear">
+      <h4>Bear Case</h4>
+      <ul>
+        <li>Rights management complexity in emerging markets creates legal friction, slowing catalog growth</li>
+        <li>AI platforms resolve copyright issues before Hyph achieves scale, collapsing the human-taste moat</li>
+        <li>Consumer creator churn is high; 40K WAU remains small relative to global marketing capital required</li>
+        <li>Spotify, TikTok, or Apple Music launch native remix tools with built-in distribution advantages</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Risk Matrix</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Risk</th><th>Severity</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td>Platform competition from DSPs</td><td><span class="badge b-high">High</span></td><td>Spotify, Apple Music, or TikTok could launch native remix UX with superior distribution leverage</td></tr>
+        <tr><td>AI copyright resolution</td><td><span class="badge b-high">Medium&ndash;High</span></td><td>If Suno/Udio resolve rights issues at scale, their distribution advantages could overwhelm Hyph's moat</td></tr>
+        <tr><td>Rights complexity at scale</td><td><span class="badge b-med">Medium</span></td><td>Licensing hundreds of thousands of stems across jurisdictions is operationally intensive</td></tr>
+        <tr><td>Funding gap</td><td><span class="badge b-med">Medium</span></td><td>No large institutional round disclosed; ability to fund global marketing is uncertain</td></tr>
+        <tr><td>Monetisation conversion</td><td><span class="badge b-med">Medium</span></td><td>Consumer freemium apps historically struggle to convert at scale without deep marketing spend</td></tr>
+        <tr><td>Founder dependency</td><td><span class="badge b-low">Low&ndash;Medium</span></td><td>CEO brand (Andreas Carlsson) is integral to artist relationships, PR, and media narrative</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Key Milestones to Monitor</h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-label">Near-Term</div><p class="tl-text">Disclosed institutional funding round &mdash; size, valuation, and lead investors will determine capital runway and signal market credibility.</p></div>
+    <div class="tl-item"><div class="tl-label">H2 2026</div><p class="tl-text">Conversion rate from 450K downloads to paying subscribers (key LTV/CAC signal). Universal Music UK partnership outcomes &mdash; catalog depth and user engagement uplift.</p></div>
+    <div class="tl-item"><div class="tl-label">2027</div><p class="tl-text">Africa and Brazil creator app WAU and retention rates. B2B licensing / API product launch timing and first enterprise customers signed.</p></div>
+    <div class="tl-item"><div class="tl-label">2028</div><p class="tl-text">Super-streamer vision &mdash; convergence of professional marketplace and consumer app into a unified, multidimensional music platform.</p></div>
+  </div>
+
+  <div class="pull">
+    <p>The market timing is compelling: the window between streaming saturation and the emergence of a true participation economy layer in music is open now. Hyph is one of very few companies with both the rights infrastructure and the creative credibility to occupy it.</p>
+    <cite>Investment Perspective &mdash; June 2026</cite>
+  </div>
+</section>
+
+</main>
+
+<footer class="footnote">
+  <p><strong>Disclaimer.</strong> This report is based on Hyph's June 2026 investor presentation and publicly available market data. It does not constitute financial advice. Investors should conduct independent due diligence &mdash; including verification of the current Swedish entity's cap table, funding history, and contractual relationships &mdash; before making any investment decisions.</p>
+  <p>Sources: Hyph Investor Deck (June 2026) &middot; RIAA Mid-Year &amp; Year-End 2025 Reports &middot; Music Business Worldwide &middot; Mordor Intelligence &middot; DataIntelo &middot; Technavio &middot; Billboard &middot; IFPI Engaging with Music 2022 &middot; MIDiA Research (UGC 2020) &middot; Nordic9 &middot; Globenewswire &middot; TechCrunch (Splice Series D) &middot; Soundcharts</p>
+</footer>
+
+</div>
+</body>
+</html>
